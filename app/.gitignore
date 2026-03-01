@@ -1,0 +1,35 @@
+# ============================================================
+# FRONTEND .gitignore — app (React / Vite)
+# ============================================================
+
+# ── Node ─────────────────────────────────────────────────────
+node_modules/
+package-lock.json
+
+# ── Environment — NEVER commit secrets! ─────────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.staging
+
+# ── Build output ─────────────────────────────────────────────
+dist/
+build/
+
+# ── Vite ─────────────────────────────────────────────────────
+.vite/
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+
+# ── OS / Editor ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# ── Test coverage ────────────────────────────────────────────
+coverage/
