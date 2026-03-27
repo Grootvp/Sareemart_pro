@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "SareeMarket Pro",
+    "slug": "sareemarket-pro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#f43f5e"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sareemarket.pro"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#f43f5e"
+      },
+      "package": "com.sareemarket.pro"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

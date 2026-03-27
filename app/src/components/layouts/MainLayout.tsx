@@ -243,27 +243,31 @@ const MainLayout = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Top Bar */}
-      <div className="bg-primary text-primary-foreground text-xs py-2 hidden md:block">
+      {/* Top Announcement Bar */}
+      <div className="bg-gradient-to-r from-rose-600 via-pink-600 to-purple-600 text-white text-xs py-2 hidden md:block overflow-hidden">
         <div className="container mx-auto px-4 flex justify-between items-center">
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1.5 font-medium">
               <Phone className="w-3 h-3" />
               +91 1800-123-4567
             </span>
-            <span className="flex items-center gap-1">
+            <span className="flex items-center gap-1.5">
               <Mail className="w-3 h-3" />
               support@sareemarket.com
             </span>
           </div>
+          <div className="flex items-center gap-1 font-medium">
+            <Sparkles className="w-3 h-3 text-yellow-300" />
+            <span className="text-yellow-200">Free shipping on orders above ₹999!</span>
+          </div>
           <div className="flex items-center gap-4">
-            <Link to="/seller/dashboard" className="hover:underline">Become a Seller</Link>
-            <span>|</span>
-            <Link to="/track-order" className="hover:underline">Track Order</Link>
-            <span>|</span>
+            <Link to="/seller/dashboard" className="hover:text-yellow-200 transition-colors font-medium">Become a Seller</Link>
+            <span className="opacity-40">|</span>
+            <Link to="/track-order" className="hover:text-yellow-200 transition-colors">Track Order</Link>
+            <span className="opacity-40">|</span>
             <span className="flex items-center gap-1">
               <MapPin className="w-3 h-3" />
-              Deliver to: Mumbai
+              Mumbai
             </span>
           </div>
         </div>
@@ -271,72 +275,78 @@ const MainLayout = () => {
 
       {/* Header */}
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled
-          ? 'bg-background/95 backdrop-blur-md shadow-md'
-          : 'bg-background'
+        className={`sticky top-0 z-50 transition-all duration-500 ${isScrolled
+          ? 'bg-white/95 dark:bg-gray-950/95 backdrop-blur-xl shadow-lg shadow-black/5 border-b border-gray-100 dark:border-gray-800'
+          : 'bg-white dark:bg-gray-950 border-b border-gray-100 dark:border-gray-800'
           }`}
       >
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-16 md:h-20">
+          <div className="flex items-center justify-between h-16 md:h-[72px]">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-rose-500 to-purple-600 rounded-lg flex items-center justify-center">
+            <Link to="/" className="flex items-center gap-2.5 flex-shrink-0">
+              <div className="w-10 h-10 bg-gradient-to-br from-rose-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-rose-500/30">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <div className="hidden sm:block">
-                <h1 className="text-xl font-bold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent">
+                <h1 className="text-xl font-extrabold bg-gradient-to-r from-rose-500 to-purple-600 bg-clip-text text-transparent leading-none">
                   SareeMarket
                 </h1>
-                <p className="text-[10px] text-muted-foreground -mt-1">Pro</p>
+                <p className="text-[10px] text-muted-foreground font-medium tracking-widest">PRO</p>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-0.5">
               {navLinks.map((link) => (
                 link.dropdown ? (
                   <DropdownMenu key={link.name}>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="flex items-center gap-1">
+                      <Button variant="ghost" className="flex items-center gap-1 rounded-xl font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800">
                         {link.name}
-                        <ChevronDown className="w-4 h-4" />
+                        <ChevronDown className="w-3.5 h-3.5" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent className="w-64">
+                    <DropdownMenuContent className="w-64 rounded-2xl shadow-2xl border-0 p-2" align="start">
                       {mockCategories.slice(0, 6).map((category) => (
                         <DropdownMenuItem key={category.id} asChild>
-                          <Link to={`/category/${category.slug}`} className="flex items-center gap-2">
-                            <span className="w-8 h-8 rounded bg-muted flex items-center justify-center text-xs">
+                          <Link to={`/category/${category.slug}`} className="flex items-center gap-3 rounded-xl px-3 py-2">
+                            <span className="w-9 h-9 rounded-lg bg-gradient-to-br from-rose-100 to-purple-100 dark:from-rose-900/30 dark:to-purple-900/30 flex items-center justify-center text-sm font-bold text-rose-600">
                               {category.name.charAt(0)}
                             </span>
                             <div>
-                              <p className="font-medium">{category.name}</p>
+                              <p className="font-semibold text-sm">{category.name}</p>
                               <p className="text-xs text-muted-foreground">{category.productCount} products</p>
                             </div>
                           </Link>
                         </DropdownMenuItem>
                       ))}
-                      <DropdownMenuSeparator />
+                      <DropdownMenuSeparator className="my-1" />
                       <DropdownMenuItem asChild>
-                        <Link to="/shops" className="text-primary">View All Categories</Link>
+                        <Link to="/shops" className="text-rose-500 font-semibold rounded-xl px-3 py-2">View All Categories →</Link>
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 ) : (
                   <Link key={link.name} to={link.href}>
                     <Button
-                      variant={location.pathname === link.href ? 'default' : 'ghost'}
-                      className="flex items-center gap-1 relative"
+                      variant="ghost"
+                      className={`flex items-center gap-1.5 rounded-xl font-medium relative transition-all ${location.pathname === link.href
+                          ? 'bg-gradient-to-r from-rose-50 to-purple-50 dark:from-rose-950/30 dark:to-purple-950/30 text-rose-600 dark:text-rose-400'
+                          : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-gray-800'
+                        }`}
                     >
                       {link.icon && <link.icon className="w-4 h-4" />}
                       {link.name}
-                      {link.badge && (
-                        <Badge
-                          variant={link.badge === 'LIVE' ? 'destructive' : 'default'}
-                          className="text-[8px] ml-1 animate-pulse"
-                        >
-                          {link.badge}
-                        </Badge>
+                      {link.badge && link.badge === 'LIVE' && (
+                        <span className="flex items-center gap-0.5 bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full ml-0.5 animate-pulse shadow-sm shadow-red-400">
+                          <span className="w-1.5 h-1.5 bg-white rounded-full" />
+                          LIVE
+                        </span>
+                      )}
+                      {link.badge && link.badge === 'SALE' && (
+                        <span className="bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full ml-0.5 shadow-sm">
+                          SALE
+                        </span>
                       )}
                     </Button>
                   </Link>
@@ -345,30 +355,33 @@ const MainLayout = () => {
             </nav>
 
             {/* Search Bar - Desktop */}
-            <div className="hidden md:flex flex-1 max-w-md mx-4 relative" ref={searchRef}>
-              <form
-                className="relative w-full"
-                onSubmit={handleSearchSubmit}
-              >
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <div className="hidden md:flex flex-1 max-w-lg mx-6 relative" ref={searchRef}>
+              <form className="relative w-full" onSubmit={handleSearchSubmit}>
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground z-10" />
                 <Input
-                  placeholder="Search for sarees, shops, categories..."
-                  className="pl-10 pr-4 w-full"
+                  placeholder="Search sarees, shops, categories..."
+                  className="pl-11 pr-12 w-full h-11 rounded-2xl border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 focus:bg-white dark:focus:bg-gray-800 focus:border-rose-300 dark:focus:border-rose-700 focus:ring-2 focus:ring-rose-100 dark:focus:ring-rose-900/30 transition-all text-sm"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onFocus={() => { if (searchResults.length > 0) setShowSuggestions(true); }}
                 />
+                <button
+                  type="submit"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 bg-gradient-to-r from-rose-500 to-purple-600 rounded-xl flex items-center justify-center hover:opacity-90 transition-opacity"
+                >
+                  <Search className="w-3.5 h-3.5 text-white" />
+                </button>
                 <SearchSuggestions />
               </form>
             </div>
 
             {/* Actions */}
-            <div className="flex items-center gap-1 md:gap-2">
+            <div className="flex items-center gap-1 md:gap-1.5 flex-shrink-0">
               {/* Search Mobile */}
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden"
+                className="md:hidden rounded-xl w-10 h-10 text-gray-600 hover:text-gray-900 hover:bg-gray-100"
                 onClick={() => setSearchOpen(!searchOpen)}
               >
                 <Search className="w-5 h-5" />
@@ -376,89 +389,77 @@ const MainLayout = () => {
 
               {/* Wishlist */}
               <Link to="/wishlist" onClick={handleWishlistClick}>
-                <Button variant="ghost" size="icon" className="relative">
+                <button className="relative w-10 h-10 rounded-xl flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-all">
                   <Heart className="w-5 h-5" />
                   {wishlistCount > 0 && (
-                    <Badge className="absolute -top-1 -right-1 w-5 h-5 p-0 flex items-center justify-center text-xs">
+                    <span className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-gradient-to-r from-rose-500 to-purple-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
                       {wishlistCount}
-                    </Badge>
+                    </span>
                   )}
-                </Button>
+                </button>
               </Link>
 
               {/* Cart */}
               <Link to="/cart" onClick={handleCartClick}>
-                <Button variant="ghost" size="icon" className="relative">
+                <button className="relative w-10 h-10 rounded-xl flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-all">
                   <ShoppingBag className="w-5 h-5" />
                   {cartItemCount > 0 && (
-                    <Badge className="absolute -top-1 -right-1 w-5 h-5 p-0 flex items-center justify-center text-xs">
+                    <span className="absolute -top-0.5 -right-0.5 w-5 h-5 bg-gradient-to-r from-rose-500 to-purple-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-sm">
                       {cartItemCount}
-                    </Badge>
+                    </span>
                   )}
-                </Button>
+                </button>
               </Link>
 
               {/* User */}
               {isAuthenticated ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="relative">
+                    <button className="relative w-10 h-10 rounded-xl flex items-center justify-center hover:ring-2 hover:ring-rose-300 transition-all">
                       <img
                         src={user?.avatar || 'https://api.dicebear.com/7.x/avataaars/svg?seed=user'}
                         alt={user?.name}
-                        className="w-8 h-8 rounded-full"
+                        className="w-9 h-9 rounded-xl object-cover"
                       />
                       {unreadCount > 0 && (
-                        <span className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-background" />
+                        <span className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-white" />
                       )}
-                    </Button>
+                    </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56">
-                    <div className="px-3 py-2">
-                      <p className="font-medium">{user?.name}</p>
-                      <p className="text-xs text-muted-foreground">{user?.email}</p>
+                  <DropdownMenuContent align="end" className="w-60 rounded-2xl shadow-2xl border-0 p-2">
+                    <div className="px-3 py-3 bg-gradient-to-br from-rose-50 to-purple-50 dark:from-rose-950/30 dark:to-purple-950/30 rounded-xl mb-1">
+                      <p className="font-bold text-sm">{user?.name}</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">{user?.email}</p>
                     </div>
-                    <DropdownMenuSeparator />
+                    <DropdownMenuSeparator className="my-1" />
+                    <DropdownMenuItem asChild><Link to="/account/profile" className="rounded-xl">👤 Profile</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link to="/account/orders" className="rounded-xl">📦 My Orders</Link></DropdownMenuItem>
+                    <DropdownMenuItem asChild><Link to="/account/wallet" className="rounded-xl">💳 Wallet</Link></DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link to="/account/profile">Profile</Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/account/orders">My Orders</Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/account/wallet">Wallet</Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/account/notifications">
-                        Notifications
+                      <Link to="/account/notifications" className="rounded-xl">
+                        🔔 Notifications
                         {unreadCount > 0 && (
-                          <Badge className="ml-auto">{unreadCount}</Badge>
+                          <span className="ml-auto bg-rose-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">{unreadCount}</span>
                         )}
                       </Link>
                     </DropdownMenuItem>
-                    <DropdownMenuSeparator />
+                    <DropdownMenuSeparator className="my-1" />
                     {user?.role === 'seller' && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/seller/dashboard">Seller Dashboard</Link>
-                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild><Link to="/seller/dashboard" className="rounded-xl">🏪 Seller Dashboard</Link></DropdownMenuItem>
                     )}
                     {user?.role === 'admin' && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/admin/dashboard">Admin Dashboard</Link>
-                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild><Link to="/admin/dashboard" className="rounded-xl">⚙️ Admin Dashboard</Link></DropdownMenuItem>
                     )}
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={logout} className="text-red-600">
-                      Logout
-                    </DropdownMenuItem>
+                    <DropdownMenuSeparator className="my-1" />
+                    <DropdownMenuItem onClick={logout} className="text-red-500 font-semibold rounded-xl">🚪 Logout</DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
                 <Link to="/auth/login">
-                  <Button variant="default" size="sm" className="hidden sm:flex">
+                  <Button size="sm" className="hidden sm:flex rounded-xl bg-gradient-to-r from-rose-500 to-purple-600 border-0 text-white hover:opacity-90 px-5 font-semibold shadow-sm">
                     Login
                   </Button>
-                  <Button variant="ghost" size="icon" className="sm:hidden">
+                  <Button variant="ghost" size="icon" className="sm:hidden rounded-xl">
                     <User className="w-5 h-5" />
                   </Button>
                 </Link>
@@ -468,7 +469,7 @@ const MainLayout = () => {
               <Button
                 variant="ghost"
                 size="icon"
-                className="lg:hidden"
+                className="lg:hidden rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -539,83 +540,95 @@ const MainLayout = () => {
       </main>
 
       {/* Footer */}
-      <footer className="bg-muted/50 border-t">
-        <div className="container mx-auto px-4 py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <footer className="bg-gray-950 text-gray-300">
+        {/* Newsletter Strip */}
+        <div className="bg-gradient-to-r from-rose-600 via-pink-600 to-purple-700">
+          <div className="container mx-auto px-4 py-8">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div>
+                <h3 className="text-white font-bold text-xl">Stay Updated with Exclusive Deals</h3>
+                <p className="text-white/75 text-sm mt-1">Subscribe to get the latest offers, new arrivals & style tips</p>
+              </div>
+              <div className="flex gap-2 w-full md:w-auto">
+                <input
+                  type="email"
+                  placeholder="Enter your email address"
+                  className="flex-1 md:w-72 h-11 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 text-white placeholder:text-white/50 px-4 text-sm focus:outline-none focus:ring-2 focus:ring-white/30"
+                />
+                <button className="h-11 px-6 bg-white text-rose-600 font-bold rounded-xl hover:bg-white/90 transition-colors text-sm flex-shrink-0">
+                  Subscribe
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="container mx-auto px-4 py-14">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {/* Brand */}
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-gradient-to-br from-rose-500 to-purple-600 rounded-lg flex items-center justify-center">
-                  <Sparkles className="w-4 h-4 text-white" />
+              <div className="flex items-center gap-2.5 mb-5">
+                <div className="w-10 h-10 bg-gradient-to-br from-rose-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-rose-500/20">
+                  <Sparkles className="w-5 h-5 text-white" />
                 </div>
-                <h3 className="text-lg font-bold">SareeMarket Pro</h3>
+                <div>
+                  <h3 className="text-lg font-extrabold text-white">SareeMarket</h3>
+                  <p className="text-[10px] text-gray-500 font-semibold tracking-widest">PRO</p>
+                </div>
               </div>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="text-sm text-gray-400 mb-6 leading-relaxed">
                 India's premier multi-vendor saree marketplace. Discover authentic sarees from verified sellers across the country.
               </p>
-              <div className="flex gap-3">
-                <Button variant="outline" size="icon" className="w-8 h-8">
-                  <Facebook className="w-4 h-4" />
-                </Button>
-                <Button variant="outline" size="icon" className="w-8 h-8">
-                  <Instagram className="w-4 h-4" />
-                </Button>
-                <Button variant="outline" size="icon" className="w-8 h-8">
-                  <Twitter className="w-4 h-4" />
-                </Button>
-                <Button variant="outline" size="icon" className="w-8 h-8">
-                  <Youtube className="w-4 h-4" />
-                </Button>
+              <div className="flex gap-2">
+                {[Facebook, Instagram, Twitter, Youtube].map((Icon, i) => (
+                  <button key={i} className="w-9 h-9 rounded-xl bg-gray-800 hover:bg-gradient-to-br hover:from-rose-500 hover:to-purple-600 flex items-center justify-center transition-all hover:shadow-lg hover:shadow-rose-500/20">
+                    <Icon className="w-4 h-4 text-gray-400 hover:text-white" />
+                  </button>
+                ))}
               </div>
             </div>
 
             {/* Quick Links */}
             <div>
-              <h4 className="font-semibold mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-sm">
-                <li><Link to="/about" className="text-muted-foreground hover:text-foreground">About Us</Link></li>
-                <li><Link to="/contact" className="text-muted-foreground hover:text-foreground">Contact</Link></li>
-                <li><Link to="/careers" className="text-muted-foreground hover:text-foreground">Careers</Link></li>
-                <li><Link to="/blog" className="text-muted-foreground hover:text-foreground">Blog</Link></li>
-                <li><Link to="/press" className="text-muted-foreground hover:text-foreground">Press</Link></li>
+              <h4 className="font-bold text-white mb-5 text-sm uppercase tracking-wider">Company</h4>
+              <ul className="space-y-3 text-sm">
+                {['About Us', 'Contact', 'Careers', 'Blog', 'Press'].map(item => (
+                  <li key={item}><Link to="#" className="text-gray-400 hover:text-rose-400 transition-colors">{item}</Link></li>
+                ))}
               </ul>
             </div>
 
             {/* Customer Service */}
             <div>
-              <h4 className="font-semibold mb-4">Customer Service</h4>
-              <ul className="space-y-2 text-sm">
-                <li><Link to="/help" className="text-muted-foreground hover:text-foreground">Help Center</Link></li>
-                <li><Link to="/returns" className="text-muted-foreground hover:text-foreground">Returns & Refunds</Link></li>
-                <li><Link to="/shipping" className="text-muted-foreground hover:text-foreground">Shipping Info</Link></li>
-                <li><Link to="/track-order" className="text-muted-foreground hover:text-foreground">Track Order</Link></li>
-                <li><Link to="/size-guide" className="text-muted-foreground hover:text-foreground">Size Guide</Link></li>
+              <h4 className="font-bold text-white mb-5 text-sm uppercase tracking-wider">Support</h4>
+              <ul className="space-y-3 text-sm">
+                {['Help Center', 'Returns & Refunds', 'Shipping Info', 'Track Order', 'Size Guide'].map(item => (
+                  <li key={item}><Link to="#" className="text-gray-400 hover:text-rose-400 transition-colors">{item}</Link></li>
+                ))}
               </ul>
             </div>
 
             {/* Policies */}
             <div>
-              <h4 className="font-semibold mb-4">Policies</h4>
-              <ul className="space-y-2 text-sm">
-                <li><Link to="/privacy" className="text-muted-foreground hover:text-foreground">Privacy Policy</Link></li>
-                <li><Link to="/terms" className="text-muted-foreground hover:text-foreground">Terms of Service</Link></li>
-                <li><Link to="/seller-policy" className="text-muted-foreground hover:text-foreground">Seller Policy</Link></li>
-                <li><Link to="/return-policy" className="text-muted-foreground hover:text-foreground">Return Policy</Link></li>
-                <li><Link to="/shipping-policy" className="text-muted-foreground hover:text-foreground">Shipping Policy</Link></li>
+              <h4 className="font-bold text-white mb-5 text-sm uppercase tracking-wider">Legal</h4>
+              <ul className="space-y-3 text-sm">
+                {['Privacy Policy', 'Terms of Service', 'Seller Policy', 'Return Policy', 'Shipping Policy'].map(item => (
+                  <li key={item}><Link to="#" className="text-gray-400 hover:text-rose-400 transition-colors">{item}</Link></li>
+                ))}
               </ul>
             </div>
           </div>
 
           {/* Bottom Bar */}
-          <div className="mt-12 pt-8 border-t flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-muted-foreground">
-              © 2024 SareeMarket Pro. All rights reserved.
+          <div className="mt-12 pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-sm text-gray-500">
+              © 2024 SareeMarket Pro. All rights reserved. Made with ❤️ in India.
             </p>
             <div className="flex items-center gap-4">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" className="h-6 opacity-50" />
-              <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-6 opacity-50" />
-              <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/UPI-Logo.png" alt="UPI" className="h-6 opacity-50" />
-              <span className="text-sm text-muted-foreground">Cash on Delivery</span>
+              <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" className="h-5 opacity-40 brightness-0 invert" />
+              <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" className="h-5 opacity-40 brightness-0 invert" />
+              <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/UPI-Logo.png" alt="UPI" className="h-5 opacity-40 brightness-0 invert" />
+              <span className="text-xs text-gray-500 bg-gray-800 px-3 py-1 rounded-lg">Cash on Delivery</span>
             </div>
           </div>
         </div>
